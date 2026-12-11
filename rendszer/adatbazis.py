@@ -27,6 +27,14 @@ def driver():
     return _DRIVER
 
 
+def close():
+    """A Neo4j-kapcsolat lezárása a futás végén."""
+    global _DRIVER
+    if _DRIVER is not None:
+        _DRIVER.close()
+        _DRIVER = None
+
+
 def query(cypher: str, **params) -> list[dict]:
     """Egy Cypher-lekérdezés eredménye soronként szótárként."""
     records, _, _ = driver().execute_query(cypher, parameters_=params, database_="neo4j")

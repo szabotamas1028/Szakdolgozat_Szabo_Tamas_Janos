@@ -24,7 +24,7 @@ import json
 import os
 from datetime import datetime
 
-from rendszer import config, llm
+from rendszer import adatbazis, config, llm
 from rendszer import detektor, graf, kerdesvalasz, kereses, kiertekeles, tesztkeszlet
 from rendszer.korpusz import load_corpus
 
@@ -213,10 +213,13 @@ def main():
     out.mkdir(parents=True)
     print("Futás mappája:", out)
 
-    if args.rendszer == "ellentmondas":
-        run_contradiction(out, args.modell)
-    else:
-        run_qa(out)
+    try:
+        if args.rendszer == "ellentmondas":
+            run_contradiction(out, args.modell)
+        else:
+            run_qa(out)
+    finally:
+        adatbazis.close()
 
 
 if __name__ == "__main__":
